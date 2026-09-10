@@ -21,24 +21,24 @@ export default function ResumeSection() {
   };
 
   return (
-    <section id="resume" className="py-28 relative z-10 px-6 max-w-7xl mx-auto">
+    <section id="resume" className="py-24 relative z-10 px-6 max-w-7xl mx-auto">
       
       {/* HEADER */}
       <div className="text-center space-y-4 mb-20">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan text-xs font-mono font-semibold">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold">
           <FileText className="w-3.5 h-3.5" />
-          <span>Curriculum Vitae</span>
+          <span>OFFICIAL MATCH SHEET &amp; CV DOSSIER</span>
         </div>
 
         <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">
           Interactive{" "}
-          <span className="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-cyan bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(0,240,255,0.3)]">
-            Resume
+          <span className="bg-gradient-to-r from-yellow-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(251,191,36,0.3)]">
+            Match Sheet (CV)
           </span>
         </h2>
-        <div className="h-1 w-24 bg-gradient-to-r from-neon-blue via-neon-purple to-neon-cyan mx-auto rounded-full" />
+        <div className="h-1 w-24 bg-gradient-to-r from-yellow-400 via-emerald-400 to-cyan-400 mx-auto rounded-full" />
         <p className="text-slate-400 text-sm md:text-base max-w-xl mx-auto">
-          Preview comprehensive academic, internship, and project background, or download a high-resolution printable copy.
+          Preview comprehensive academic, internship, and project scorecard data, or download a high-resolution printable copy.
         </p>
       </div>
 
@@ -52,19 +52,19 @@ export default function ResumeSection() {
         >
           <Interactive3DCard
             maxTilt={8}
-            glowColor="rgba(0, 240, 255, 0.3)"
+            glowColor="rgba(251, 191, 36, 0.3)"
             className="glass-card p-8 md:p-10 rounded-2xl border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden"
           >
             <div className="space-y-4 text-center md:text-left">
               <h3 className="text-xl md:text-2xl font-bold text-white">
-                Looking for my CV?
+                Draft Vasantharaj for Your Squad?
               </h3>
               <p className="text-sm text-slate-300 max-w-md font-normal leading-relaxed">
-                View the formatted document directly inside the app, or download a printable PDF copy for your engineering team.
+                Inspect the complete engineering match sheet directly inside the viewer, or download a formatted PDF for your technical recruiters.
               </p>
               <div className="flex flex-wrap gap-2 justify-center md:justify-start font-mono">
-                <span className="text-[10px] bg-neon-blue/15 text-neon-cyan border border-neon-blue/30 px-2.5 py-0.5 rounded-full font-bold uppercase">A4 Format</span>
-                <span className="text-[10px] bg-neon-purple/15 text-neon-purple border border-neon-purple/30 px-2.5 py-0.5 rounded-full font-bold uppercase">ATS Optimized</span>
+                <span className="text-[10px] bg-yellow-400/15 text-yellow-300 border border-yellow-400/30 px-2.5 py-0.5 rounded-full font-bold uppercase">A4 Format</span>
+                <span className="text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold uppercase">ATS Optimized</span>
               </div>
             </div>
 
@@ -75,17 +75,17 @@ export default function ResumeSection() {
                   setIsOpen(true);
                 }}
                 onMouseEnter={() => audio.playHover()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-sm hover:border-neon-cyan/50 hover:bg-neon-cyan/10 transition-all duration-300 focus:outline-none shadow-lg"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-sm hover:border-yellow-400/50 hover:bg-yellow-400/10 transition-all duration-300 focus:outline-none shadow-lg"
               >
-                <Eye className="w-4 h-4 text-neon-cyan" />
-                View Resume
+                <Eye className="w-4 h-4 text-yellow-400" />
+                View Match Sheet
               </button>
               <button
                 onClick={handleDownload}
                 onMouseEnter={() => audio.playHover()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-neon-blue via-neon-purple to-neon-cyan text-white font-semibold text-sm hover:opacity-95 shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all duration-300 focus:outline-none transform hover:scale-[1.02]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-red-500 via-yellow-400 to-emerald-400 text-slate-950 font-bold text-sm hover:opacity-95 shadow-[0_0_20px_rgba(251,191,36,0.4)] transition-all duration-300 focus:outline-none transform hover:scale-[1.02]"
               >
-                <Download className="w-4 h-4 text-white animate-bounce" />
+                <Download className="w-4 h-4 text-slate-950 animate-bounce" />
                 Download / Print
               </button>
             </div>
@@ -173,7 +173,19 @@ export default function ResumeSection() {
                         <Briefcase className="w-4 h-4 text-slate-800" />
                         Work Experience
                       </h2>
-                      <div className="space-y-2">
+                      <div className="space-y-4">
+                        <div>
+                          <div className="flex justify-between font-bold text-slate-800 text-sm">
+                            <span>Software Engineer (Developer)</span>
+                            <span>July 2026 - Present</span>
+                          </div>
+                          <p className="text-xs text-slate-600 font-semibold">ADIC (AMCET Digital Innovation Cell) | On-Campus</p>
+                          <ul className="list-disc pl-4 text-xs text-slate-550 space-y-1 mt-1.5 font-normal">
+                            <li>Engineering institutional web platforms, portals, and software tools using React and modern architectures.</li>
+                            <li>Designing responsive UI modules, modular state management, and optimized backend integrations.</li>
+                            <li>Leading technical initiatives, code reviews, and prototype sprints for automation.</li>
+                          </ul>
+                        </div>
                         <div>
                           <div className="flex justify-between font-bold text-slate-800 text-sm">
                             <span>Software Engineer Intern</span>

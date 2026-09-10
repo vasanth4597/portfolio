@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, X, Eye, ExternalLink, CheckCircle, ShieldCheck, Building2 } from 'lucide-react';
+import { Award, X, Eye, ExternalLink, CheckCircle, Building2 } from 'lucide-react';
 import Interactive3DCard from './3d/Interactive3DCard';
 import { audio } from '../utils/audioFX';
 
@@ -84,7 +84,7 @@ export default function Certifications() {
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
 
   return (
-    <section id="certifications" className="py-28 relative z-10 px-6 max-w-7xl mx-auto">
+    <section id="certifications" className="py-24 relative z-10 px-6 max-w-7xl mx-auto">
       
       {/* HEADER */}
       <div className="text-center space-y-4 mb-20">
@@ -92,21 +92,21 @@ export default function Certifications() {
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neon-purple/30 bg-neon-purple/10 text-neon-purple text-xs font-mono font-semibold uppercase tracking-wider mb-2"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-yellow-400/30 bg-yellow-400/10 text-yellow-300 text-xs font-mono font-bold uppercase tracking-wider mb-2"
         >
-          <ShieldCheck className="w-4 h-4" />
-          <span>Industry Credentials</span>
+          <Award className="w-4 h-4 text-yellow-400" />
+          <span>TROPHY CABINET &amp; INDUSTRY HONORS</span>
         </motion.div>
         
         <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">
-          Professional{" "}
-          <span className="bg-gradient-to-r from-neon-purple via-neon-cyan to-neon-blue bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(189,0,255,0.3)]">
-            Certifications
+          Verified Credentials &amp;{" "}
+          <span className="bg-gradient-to-r from-yellow-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(251,191,36,0.3)]">
+            Trophy Cabinet
           </span>
         </h2>
-        <div className="h-1 w-24 bg-gradient-to-r from-neon-purple via-neon-cyan to-neon-blue mx-auto rounded-full" />
+        <div className="h-1 w-24 bg-gradient-to-r from-yellow-400 via-emerald-400 to-cyan-400 mx-auto rounded-full" />
         <p className="text-slate-400 text-sm md:text-base max-w-2xl mx-auto">
-          Verified industry job simulations and technical accreditations from global organizations and technology leaders.
+          Verified industry job simulations and technical accreditations from Google Cloud, Tata, Wells Fargo, Deloitte Australia, and Vista Equity.
         </p>
       </div>
 

@@ -63,21 +63,21 @@ function App() {
         <Skills />
         <Projects />
 
-        {/* Interactive Cyber CLI Terminal Playground Section */}
+        {/* Interactive Dugout Strategy Console Section */}
         <section id="terminal" className="py-20 px-6 max-w-5xl mx-auto relative z-10">
           <div className="text-center space-y-3 mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan text-xs font-mono font-semibold">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>Interactive CLI Station</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 text-xs font-mono font-bold">
+              <Terminal className="w-3.5 h-3.5 text-yellow-400" />
+              <span>DUGOUT STRATEGY &amp; TELEMETRY CONSOLE</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Developer{' '}
-              <span className="bg-gradient-to-r from-neon-cyan to-neon-purple bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(0,255,209,0.3)]">
-                Playground
+              Interactive Match{' '}
+              <span className="bg-gradient-to-r from-yellow-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(251,191,36,0.3)]">
+                Command Station
               </span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">
-              Execute live commands, explore my background, or run <code className="text-neon-cyan font-bold bg-white/5 px-1.5 py-0.5 rounded">sudo hire</code> for a special surprise.
+              Execute live match commands, inspect scorecards, or run <code className="text-yellow-400 font-bold bg-white/5 px-1.5 py-0.5 rounded">sudo hire</code> for a special surprise.
             </p>
           </div>
 

@@ -25,6 +25,14 @@ export default {
           pink: '#ff007a',
           emerald: '#10b981',
           amber: '#f59e0b',
+        },
+        cricket: {
+          cherry: '#ef4444',
+          leather: '#b91c1c',
+          turf: '#10b981',
+          pitch: '#047857',
+          gold: '#fbbf24',
+          crease: '#e2e8f0',
         }
       },
       fontFamily: {

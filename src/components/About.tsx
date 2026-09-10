@@ -1,41 +1,47 @@
 import { motion } from 'framer-motion';
-import { Award, FolderGit2, Calendar, BookOpen, GraduationCap, Briefcase, Terminal } from 'lucide-react';
+import { Award, FolderGit2, Calendar, GraduationCap, Briefcase, Zap, Shield, Target } from 'lucide-react';
 import Interactive3DCard from './3d/Interactive3DCard';
 
-const stats = [
-  { label: 'Cumulative CGPA', value: '8.21', subtext: '/ 10', icon: Award, color: 'text-neon-blue', glow: 'rgba(0, 240, 255, 0.3)' },
-  { label: 'Personal Projects', value: '3+', subtext: 'Live Builds', icon: FolderGit2, color: 'text-neon-purple', glow: 'rgba(189, 0, 255, 0.3)' },
-  { label: 'Industry Internship', value: '1', subtext: 'Mimber Academy', icon: Briefcase, color: 'text-neon-cyan', glow: 'rgba(0, 255, 209, 0.3)' },
-  { label: 'B.Tech Specialization', value: 'AI & DS', subtext: 'Student Focus', icon: GraduationCap, color: 'text-neon-pink', glow: 'rgba(255, 0, 122, 0.3)' },
+const playerStats = [
+  { label: 'Season Strike Rate', value: '8.21', subtext: '/ 10 CGPA', icon: Award, color: 'text-yellow-400', glow: 'rgba(251, 191, 36, 0.3)' },
+  { label: 'Match Winning Builds', value: '3+', subtext: 'Live Deployed', icon: FolderGit2, color: 'text-emerald-400', glow: 'rgba(16, 185, 129, 0.3)' },
+  { label: 'Pro Internship Debut', value: '1', subtext: 'Mimber Academy', icon: Briefcase, color: 'text-cyan-400', glow: 'rgba(0, 255, 209, 0.3)' },
+  { label: 'Core Player Specialty', value: 'AI & DS', subtext: 'B.Tech Specialization', icon: GraduationCap, color: 'text-rose-400', glow: 'rgba(244, 63, 94, 0.3)' },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-28 relative z-10 px-6 max-w-7xl mx-auto">
+    <section id="ball-2" className="py-28 relative z-10 px-6 max-w-7xl mx-auto">
+      {/* Fallback anchor for legacy #about links */}
+      <span id="about" className="absolute top-0" />
+
       {/* Section Header */}
       <div className="text-center space-y-4 mb-20">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-blue/10 border border-neon-blue/30 text-neon-blue text-xs font-mono font-semibold">
-          <Terminal className="w-3.5 h-3.5" />
-          <span>Profile Overview</span>
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 text-xs font-mono font-bold">
+          <div className="w-3.5 h-3.5 rounded-full bg-red-500 cricket-ball-shadow flex items-center justify-center text-[8px] text-white font-black">
+            2
+          </div>
+          <span>BALL 2 · OFFICIAL PLAYER PROFILE CARD</span>
         </div>
 
         <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">
-          About{' '}
-          <span className="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-cyan bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(0,240,255,0.3)]">
-            Me
+          Player Profile &{' '}
+          <span className="bg-gradient-to-r from-yellow-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+            Player Card
           </span>
         </h2>
-        <div className="h-1 w-24 bg-gradient-to-r from-neon-blue via-neon-purple to-neon-cyan mx-auto rounded-full" />
+        <div className="h-1 w-24 bg-gradient-to-r from-yellow-400 via-emerald-400 to-cyan-400 mx-auto rounded-full" />
         <p className="text-slate-400 text-sm md:text-base max-w-xl mx-auto">
-          AI & Data Science undergraduate exploring the intersections of intelligent data systems and modern web technologies.
+          Official engineering player dossier detailing technical attributes, match fitness, and academic pedigree.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        {/* Bio & Education column */}
+        {/* Left Column: Player Bio & Academic Franchise */}
         <div className="lg:col-span-7 space-y-6">
           
+          {/* Main Player Profile Dossier Card */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -44,24 +50,66 @@ export default function About() {
           >
             <Interactive3DCard
               maxTilt={8}
-              glowColor="rgba(0, 240, 255, 0.2)"
-              className="glass-card p-8 rounded-2xl border border-white/10 space-y-5"
+              glowColor="rgba(251, 191, 36, 0.2)"
+              className="glass-card p-8 rounded-2xl border border-white/10 space-y-6 relative overflow-hidden"
             >
-              <h3 className="text-xl md:text-2xl font-bold text-white flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-neon-blue/10 border border-neon-blue/20 text-neon-cyan">
-                  <BookOpen className="w-5 h-5" />
+              {/* Broadcast Player Banner Header */}
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-gradient-to-br from-red-500 to-rose-700 text-white shadow-lg">
+                    <Shield className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono font-bold text-yellow-400 uppercase tracking-widest block">
+                      Player Classification
+                    </span>
+                    <h3 className="text-xl md:text-2xl font-black text-white">
+                      All-Rounder <span className="text-emerald-400 font-normal text-base">(Full-Stack &amp; AI)</span>
+                    </h3>
+                  </div>
                 </div>
-                Professional Biography
-              </h3>
-              <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-                Motivated Artificial Intelligence & Data Science student passionate about software development, Generative AI, and solving complex algorithmic challenges. I love building highly interactive, responsive applications that run on robust backends.
-              </p>
-              <p className="text-slate-400 text-sm md:text-base leading-relaxed">
-                Equipped with deep theoretical knowledge in Computer Science topics, I bridge artificial intelligence methods with user-friendly web interfaces to create comprehensive data-driven products.
-              </p>
+
+                <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-mono font-bold text-emerald-400">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>IN-FORM &amp; MATCH-READY</span>
+                </div>
+              </div>
+
+              {/* Bio Details */}
+              <div className="space-y-4 text-slate-300 text-sm md:text-base leading-relaxed font-normal">
+                <p>
+                  High-caliber Artificial Intelligence &amp; Data Science undergraduate playing on the front foot. Passionate about software engineering, Generative AI pipelines, and executing complex algorithmic game plans with high precision.
+                </p>
+                <p className="text-slate-400">
+                  Combining disciplined batting fundamentals (clean OOP architecture, React.js, and scalable full-stack development) with sharp bowling variations (LLM agents, RAG architectures, and data analysis) to deliver match-winning digital products.
+                </p>
+              </div>
+
+              {/* Player Attributes Matrix */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div className="p-3 rounded-xl bg-white/5 border border-white/5 space-y-1">
+                  <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block flex items-center gap-1.5">
+                    <Zap className="w-3 h-3 text-yellow-400" />
+                    Batting Technique
+                  </span>
+                  <span className="text-xs font-semibold text-white">
+                    Clean Architecture, React SPA, Java OOP
+                  </span>
+                </div>
+                <div className="p-3 rounded-xl bg-white/5 border border-white/5 space-y-1">
+                  <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block flex items-center gap-1.5">
+                    <Target className="w-3 h-3 text-emerald-400" />
+                    Bowling Accuracy
+                  </span>
+                  <span className="text-xs font-semibold text-white">
+                    Generative AI, DSA, Data Pipelines
+                  </span>
+                </div>
+              </div>
             </Interactive3DCard>
           </motion.div>
 
+          {/* Academic Franchise / Credentials Card */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -70,40 +118,40 @@ export default function About() {
           >
             <Interactive3DCard
               maxTilt={8}
-              glowColor="rgba(189, 0, 255, 0.2)"
+              glowColor="rgba(16, 185, 129, 0.2)"
               className="glass-card p-8 rounded-2xl border border-white/10 space-y-5"
             >
               <h3 className="text-xl md:text-2xl font-bold text-white flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-neon-purple/10 border border-neon-purple/20 text-neon-purple">
+                <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
                   <GraduationCap className="w-5 h-5" />
                 </div>
-                Academic Credentials
+                Academic Franchise &amp; Training Ground
               </h3>
 
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-4">
                   <div>
                     <h4 className="font-bold text-white text-base md:text-lg">
-                      B.Tech in Artificial Intelligence & Data Science
+                      B.Tech in Artificial Intelligence &amp; Data Science
                     </h4>
                     <p className="text-slate-400 text-sm">
                       Annai Mira College of Engineering and Technology
                     </p>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-mono font-semibold px-3 py-1 rounded-full bg-neon-purple/10 text-neon-purple border border-neon-purple/30 self-start sm:self-center">
+                  <div className="flex items-center gap-1.5 text-xs font-mono font-semibold px-3 py-1 rounded-full bg-yellow-400/10 text-yellow-300 border border-yellow-400/30 self-start sm:self-center">
                     <Calendar className="w-3.5 h-3.5" />
-                    <span>2023 - 2027</span>
+                    <span>2023 - 2027 Season</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 pt-1">
-                  <div className="p-2.5 rounded-xl bg-neon-blue/10 border border-neon-blue/30 text-neon-cyan">
+                  <div className="p-2.5 rounded-xl bg-yellow-400/10 border border-yellow-400/30 text-yellow-300">
                     <Award className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-mono text-slate-400">Current Academic Standing</p>
+                    <p className="text-xs font-mono text-slate-400">Match Strike Rate</p>
                     <p className="font-bold text-white text-sm md:text-base">
-                      Cumulative CGPA: <span className="text-neon-cyan font-mono font-extrabold">8.21 / 10</span>
+                      Cumulative Academic CGPA: <span className="text-yellow-300 font-mono font-black text-lg">8.21 / 10</span>
                     </p>
                   </div>
                 </div>
@@ -113,9 +161,9 @@ export default function About() {
 
         </div>
 
-        {/* 3D Statistics Cards Column */}
+        {/* Right Column: 3D Player Stats & Key Highlights Grid */}
         <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-          {stats.map((stat, idx) => {
+          {playerStats.map((stat, idx) => {
             const Icon = stat.icon;
             return (
               <motion.div
@@ -128,12 +176,15 @@ export default function About() {
                 <Interactive3DCard
                   maxTilt={14}
                   glowColor={stat.glow}
-                  className="glass-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between h-[180px]"
+                  className="glass-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between h-[190px]"
                 >
                   <div className="flex justify-between items-center">
                     <div className={`p-2.5 rounded-xl bg-white/5 border border-white/10 ${stat.color} shadow-md`}>
                       <Icon className="w-5 h-5" />
                     </div>
+                    <span className="text-[9px] font-mono uppercase text-slate-500 font-bold">
+                      STAT #{idx + 1}
+                    </span>
                   </div>
 
                   <div className="space-y-1">
@@ -141,7 +192,7 @@ export default function About() {
                       {stat.value}
                       <span className="text-xs font-normal text-slate-400 font-sans">{stat.subtext}</span>
                     </div>
-                    <p className="text-xs font-medium text-slate-400">
+                    <p className="text-xs font-medium text-slate-300">
                       {stat.label}
                     </p>
                   </div>
@@ -155,3 +206,4 @@ export default function About() {
     </section>
   );
 }
+

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, type KeyboardEvent } from 'react';
-import { Terminal, Maximize2, Minimize2, CornerDownLeft } from 'lucide-react';
+import { Maximize2, Minimize2, CornerDownLeft, Shield } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { audio } from '../utils/audioFX';
 
@@ -9,10 +9,10 @@ interface OutputLine {
 }
 
 const initialHistory: OutputLine[] = [
-  { text: '==========================================================', type: 'ascii' },
-  { text: '   VASANTHARAJ.OS // NEURAL CLI TERMINAL v4.2.0-STABLE', type: 'ascii' },
-  { text: '   Type "help" to explore commands or use quick buttons.', type: 'info' },
-  { text: '==========================================================', type: 'ascii' },
+  { text: '======================================================================', type: 'ascii' },
+  { text: '  🏏 VASANTHARAJ.OS // DUGOUT STRATEGY & TELEMETRY TERMINAL v4.2', type: 'ascii' },
+  { text: '  Match Inning 01 · Type "help" or "score" to inspect match telemetry.', type: 'info' },
+  { text: '======================================================================', type: 'ascii' },
 ];
 
 export default function InteractiveTerminal() {
@@ -42,54 +42,69 @@ export default function InteractiveTerminal() {
     switch (cmd) {
       case 'help':
         newHistory.push(
-          { text: 'AVAILABLE COMMANDS:', type: 'info' },
-          { text: '  about        - View professional biography & student focus', type: 'output' },
-          { text: '  skills       - View full technical competencies matrix', type: 'output' },
-          { text: '  projects     - List top production & academic builds', type: 'output' },
-          { text: '  experience   - Display engineering internship details', type: 'output' },
-          { text: '  cgpa         - Check current university academic standing', type: 'output' },
-          { text: '  socials      - Print GitHub, LinkedIn, and Email', type: 'output' },
-          { text: '  clear        - Clear the terminal screen', type: 'output' },
-          { text: '  sudo hire    - Execute hiring contract agreement 🎉', type: 'success' }
+          { text: 'AVAILABLE STRATEGY COMMANDS:', type: 'info' },
+          { text: '  score        - Print current match scorecard & career strike rate', type: 'output' },
+          { text: '  about        - View professional player profile & background', type: 'output' },
+          { text: '  skills       - Inspect batting technique & bowling stats', type: 'output' },
+          { text: '  projects     - View Player of the Match highlights & builds', type: 'output' },
+          { text: '  experience   - Display engineering internship innings', type: 'output' },
+          { text: '  cgpa         - Check academic strike rate (8.21 / 10)', type: 'output' },
+          { text: '  socials      - Print GitHub, LinkedIn, and Email channels', type: 'output' },
+          { text: '  clear        - Clear console output', type: 'output' },
+          { text: '  sudo hire    - Execute match-winning engineering draft contract 🎉', type: 'success' }
+        );
+        break;
+
+      case 'score':
+      case 'scorecard':
+        newHistory.push(
+          { text: '🏏 LIVE MATCH SCORECARD — VASANTHARAJ S (INNINGS 01)', type: 'info' },
+          { text: '  Status:        NOT OUT (In-Form & Match-Ready)', type: 'success' },
+          { text: '  Strike Rate:   8.21 CGPA / 10.0', type: 'output' },
+          { text: '  Live Builds:   3+ Production Platforms', type: 'output' },
+          { text: '  DSA Solved:    200+ Algorithmic Challenges (O(N) optimal)', type: 'output' },
+          { text: '  Partnerships:  Software Engineer Intern @ Mimber Academy', type: 'output' }
         );
         break;
 
       case 'about':
         newHistory.push(
           { text: 'Vasantharaj S - B.Tech AI & Data Science Student (2023 - 2027)', type: 'info' },
-          { text: 'College: Annai Mira College of Engineering and Technology', type: 'output' },
-          { text: 'Passionate about Generative AI, Full-Stack Web Apps, and Algorithmic Problem Solving in Java & Python.', type: 'output' }
+          { text: 'Academic Franchise: Annai Mira College of Engineering and Technology', type: 'output' },
+          { text: 'Player Specialty: All-Rounder combining Java OOP & clean full-stack architecture with Generative AI & ML pipelines.', type: 'output' }
         );
         break;
 
       case 'skills':
         newHistory.push(
-          { text: 'LANGUAGES:   Java (Advanced OOP), Python (ML/Data), SQL, JavaScript (ES6+)', type: 'output' },
-          { text: 'FRONTEND:    React.js, Tailwind CSS, Three.js, Framer Motion, HTML5/CSS3', type: 'output' },
-          { text: 'AI & DATA:   Generative AI, Prompt Engineering, RAG, Gemini API, Pandas, NumPy', type: 'output' },
-          { text: 'CORE CS:     Data Structures & Algorithms, DBMS, Object-Oriented Programming', type: 'output' }
+          { text: 'BATTING:     Java (92% Tech), React.js & Three.js (90% S/R), Tailwind & Motion (94% Agility)', type: 'output' },
+          { text: 'BOWLING:     Python (88% Accuracy), Generative AI & RAG (89% Intelligence), ML Models (82%)', type: 'output' },
+          { text: 'FIELDING:    SQL & Database Systems (86%), EDA & Analytics (86%), System Architecture (90%)', type: 'output' }
         );
         break;
 
       case 'projects':
         newHistory.push(
-          { text: '1. ATS Resume Analyzer  -> AI powered resume keyword scoring (React, Tailwind, Gemini)', type: 'info' },
-          { text: '2. Fitness Tracker      -> Activity & calorie burn tracker (React, Framer Motion)', type: 'info' },
-          { text: '3. Price Comparison Hub -> Multi-platform smart scraping engine', type: 'info' }
+          { text: '1. ATS Resume Analyzer  -> [POTM Winner] AI resume keyword matching (React, Gemini AI)', type: 'info' },
+          { text: '2. Fitness Tracker      -> [Run Chase] Realtime caloric & workout habits telemetry', type: 'info' },
+          { text: '3. Price Comparison Hub -> [Strategic Knock] Cross-store e-commerce web scraper', type: 'info' }
         );
         break;
 
       case 'experience':
         newHistory.push(
-          { text: 'ROLE:     Software Engineer Intern', type: 'info' },
-          { text: 'COMPANY:  Mimber Academy (Remote)', type: 'output' },
-          { text: 'STACK:    React.js, Modern UI component libraries, Git CI/CD', type: 'output' }
+          { text: '1. ROLE:    Software Engineer (Developer) [Active Inning]', type: 'info' },
+          { text: '   TEAM:    ADIC (AMCET Digital Innovation Cell) | July 2026 - Present', type: 'output' },
+          { text: '   INNINGS: Engineering institutional web applications & tools with React', type: 'output' },
+          { text: '2. ROLE:    Software Engineer Intern (First-Class Pro Debut)', type: 'info' },
+          { text: '   TEAM:    Mimber Academy (Remote) | June 2024 - July 2024', type: 'output' },
+          { text: '   INNINGS: Built responsive UI modules, conducted sprint reviews, applied Git CI/CD', type: 'output' }
         );
         break;
 
       case 'cgpa':
         newHistory.push({
-          text: '★ Cumulative CGPA: 8.21 / 10 (Maintained high academic standing across all semesters)',
+          text: '★ Season Strike Rate: 8.21 / 10 CGPA (Consistent academic performance throughout all semesters)',
           type: 'success',
         });
         break;
@@ -111,21 +126,21 @@ export default function InteractiveTerminal() {
       case 'hire':
         audio.playSuccess();
         confetti({
-          particleCount: 150,
+          particleCount: 160,
           spread: 90,
           origin: { y: 0.6 },
-          colors: ['#00f0ff', '#bd00ff', '#00ffd1', '#ff007a'],
+          colors: ['#ef4444', '#10b981', '#f59e0b', '#00ffd1', '#bd00ff'],
         });
         newHistory.push(
-          { text: '⚡ ROOT PRIVILEGES GRANTED: INITIATING RECRUITER TRANSMISSION ⚡', type: 'success' },
-          { text: 'Congratulations! You just made the best decision for your engineering team.', type: 'success' },
-          { text: 'Direct line: vasanth.ai1931@gmail.com | Status: Open for Opportunities', type: 'info' }
+          { text: '🏆 MATCH-WINNING CONTRACT INITIATED: SIGNING BONUS ACTIVATED 🏆', type: 'success' },
+          { text: 'Outstanding decision! You just added an in-form all-rounder engineer to your starting XI.', type: 'success' },
+          { text: 'Direct transmission: vasanth.ai1931@gmail.com | Status: Match-Ready for Opportunities', type: 'info' }
         );
         break;
 
       default:
         newHistory.push({
-          text: `Command not recognized: "${rawCmd}". Type "help" for a list of valid commands.`,
+          text: `Command not recognized: "${rawCmd}". Type "help" or "score" for available commands.`,
           type: 'warning',
         });
     }
@@ -148,14 +163,14 @@ export default function InteractiveTerminal() {
       }`}
     >
       {/* Terminal Title Bar */}
-      <div className="bg-slate-900/90 px-4 py-3 border-b border-white/10 flex items-center justify-between">
+      <div className="bg-slate-900/95 px-4 py-3 border-b border-white/10 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-rose-500/80 hover:opacity-100 transition-opacity" />
-          <div className="w-3 h-3 rounded-full bg-amber-500/80 hover:opacity-100 transition-opacity" />
+          <div className="w-3 h-3 rounded-full bg-red-500/80 hover:opacity-100 transition-opacity" />
+          <div className="w-3 h-3 rounded-full bg-yellow-500/80 hover:opacity-100 transition-opacity" />
           <div className="w-3 h-3 rounded-full bg-emerald-500/80 hover:opacity-100 transition-opacity" />
           <div className="flex items-center gap-1.5 ml-2 text-xs text-slate-300 font-semibold">
-            <Terminal className="w-3.5 h-3.5 text-neon-cyan" />
-            <span>vasantharaj@dev-workspace:~$</span>
+            <Shield className="w-3.5 h-3.5 text-yellow-400" />
+            <span className="text-yellow-300">vasantharaj@dugout-strategy:~$</span>
           </div>
         </div>
 
@@ -172,15 +187,15 @@ export default function InteractiveTerminal() {
 
       {/* Quick Action Chips Bar */}
       <div className="bg-slate-950/60 px-4 py-2 border-b border-white/5 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
-        <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold shrink-0 mr-1">Quick:</span>
-        {['help', 'about', 'skills', 'projects', 'cgpa', 'sudo hire'].map((quickCmd) => (
+        <span className="text-[10px] text-yellow-400 uppercase tracking-wider font-bold shrink-0 mr-1">Tactic:</span>
+        {['help', 'score', 'about', 'skills', 'projects', 'sudo hire'].map((quickCmd) => (
           <button
             key={quickCmd}
             onClick={() => executeCommand(quickCmd)}
             className={`shrink-0 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all ${
               quickCmd === 'sudo hire'
-                ? 'bg-gradient-to-r from-neon-blue to-neon-purple text-white shadow-sm hover:scale-105'
-                : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-neon-cyan border border-white/5'
+                ? 'bg-gradient-to-r from-red-500 to-yellow-400 text-slate-950 font-bold shadow-sm hover:scale-105'
+                : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-yellow-300 border border-white/5'
             }`}
           >
             {quickCmd}
@@ -192,14 +207,14 @@ export default function InteractiveTerminal() {
       <div
         ref={scrollRef}
         onClick={() => inputRef.current?.focus()}
-        className="p-4 overflow-y-auto space-y-1.5 text-xs h-[calc(100%-88px)] bg-slate-950/70"
+        className="p-4 overflow-y-auto space-y-1.5 text-xs h-[calc(100%-88px)] bg-slate-950/80"
       >
         {history.map((line, idx) => {
           let style = 'text-slate-300';
-          if (line.type === 'cmd') style = 'text-neon-blue font-bold';
-          if (line.type === 'success') style = 'text-neon-cyan font-bold';
+          if (line.type === 'cmd') style = 'text-yellow-300 font-bold';
+          if (line.type === 'success') style = 'text-emerald-400 font-bold';
           if (line.type === 'warning') style = 'text-amber-400';
-          if (line.type === 'info') style = 'text-neon-purple font-semibold';
+          if (line.type === 'info') style = 'text-cyan-300 font-semibold';
           if (line.type === 'ascii') style = 'text-slate-500';
 
           return (
@@ -211,20 +226,20 @@ export default function InteractiveTerminal() {
 
         {/* Active Input Line */}
         <div className="flex items-center gap-2 pt-1 text-slate-100">
-          <span className="text-neon-cyan font-bold">$</span>
+          <span className="text-yellow-400 font-bold">$</span>
           <input
             ref={inputRef}
             type="text"
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="type command (e.g. 'skills' or 'sudo hire')..."
+            placeholder="type strategy command (e.g. 'score' or 'sudo hire')..."
             className="flex-1 bg-transparent border-none outline-none text-xs text-white font-mono placeholder:text-slate-600 focus:ring-0"
             autoFocus
           />
           <button
             onClick={() => executeCommand(inputVal)}
-            className="text-slate-500 hover:text-neon-cyan p-1"
+            className="text-slate-500 hover:text-yellow-400 p-1"
             title="Execute command"
           >
             <CornerDownLeft className="w-3.5 h-3.5" />
@@ -234,3 +249,4 @@ export default function InteractiveTerminal() {
     </div>
   );
 }
+

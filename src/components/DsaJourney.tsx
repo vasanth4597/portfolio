@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Code2, Cpu, GitBranch, Layers, Search, CheckCircle2, Zap, Target } from 'lucide-react';
+import { ExternalLink, Code2, Cpu, GitBranch, Layers, Search, CheckCircle2, Zap, Target, Flame } from 'lucide-react';
 import { FaCode } from 'react-icons/fa';
 import Interactive3DCard from './3d/Interactive3DCard';
 import { audio } from '../utils/audioFX';
@@ -10,7 +10,7 @@ const algorithmicDomains = [
     focus: "Memoization, Tabulation, 1D/2D Subproblems, Knapsack & State Transitions",
     complexity: "O(N) / O(N×W)",
     icon: Layers,
-    color: "from-neon-purple to-pink-500",
+    color: "from-purple-500 to-pink-500",
     glow: "rgba(189, 0, 255, 0.25)",
     badge: "Optimal Substructure"
   },
@@ -19,8 +19,8 @@ const algorithmicDomains = [
     focus: "DFS/BFS Traversals, Binary Search Trees, Shortest Paths, Topological Sort",
     complexity: "O(V + E)",
     icon: GitBranch,
-    color: "from-neon-blue to-cyan-400",
-    glow: "rgba(0, 240, 255, 0.25)",
+    color: "from-emerald-500 to-cyan-400",
+    glow: "rgba(16, 185, 129, 0.25)",
     badge: "Hierarchical & Networks"
   },
   {
@@ -28,8 +28,8 @@ const algorithmicDomains = [
     focus: "Prefix Sums, Subarray Optimization, In-place Swaps, Monotonic Windows",
     complexity: "O(N) Time, O(1) Space",
     icon: Zap,
-    color: "from-cyan-400 to-emerald-400",
-    glow: "rgba(0, 255, 209, 0.25)",
+    color: "from-yellow-400 to-emerald-400",
+    glow: "rgba(251, 191, 36, 0.25)",
     badge: "Linear Optimization"
   },
   {
@@ -46,7 +46,7 @@ const algorithmicDomains = [
     focus: "Monotonic Stacks, Next Greater Element, Queue Buffer Systems, Fast/Slow Pointers",
     complexity: "O(1) Amortized",
     icon: Cpu,
-    color: "from-indigo-400 to-neon-purple",
+    color: "from-indigo-400 to-purple-500",
     glow: "rgba(99, 102, 241, 0.25)",
     badge: "Sequential Buffering"
   },
@@ -55,38 +55,38 @@ const algorithmicDomains = [
     focus: "Collision Resolution, Frequency Maps, Anagram Analysis, Rolling Hash",
     complexity: "O(1) Lookup",
     icon: Code2,
-    color: "from-neon-pink to-rose-400",
-    glow: "rgba(255, 0, 122, 0.25)",
+    color: "from-rose-500 to-red-400",
+    glow: "rgba(244, 63, 94, 0.25)",
     badge: "Fast Lookup & Pattern"
   }
 ];
 
-const solvingMethodology = [
+const matchTactics = [
   {
     step: "01",
-    title: "Constraint & Edge Analysis",
-    desc: "Deconstruct time & space limits (N ≤ 10⁵ ⟹ O(N log N)) and identify edge boundaries before writing code."
+    title: "Pitch & Constraint Analysis",
+    desc: "Deconstruct time & space limits (N ≤ 10⁵ ⟹ O(N log N)) and identify boundary conditions before writing code."
   },
   {
     step: "02",
-    title: "Data Structure Selection",
-    desc: "Select optimal memory models (Trees, Monotonic Stacks, Hash Maps) to guarantee optimal asymptotic bounds."
+    title: "Optimal Data Structure Selection",
+    desc: "Select optimal memory models (Trees, Monotonic Stacks, Hash Maps) to guarantee lowest asymptotic bounds."
   },
   {
     step: "03",
-    title: "Modular Clean Implementation",
+    title: "Disciplined Modular Execution",
     desc: "Craft clean, readable code with robust variable naming, defensive null handling, and minimal memory overhead."
   },
   {
     step: "04",
-    title: "Complexity Verification",
+    title: "Edge Verification & Match Simulation",
     desc: "Dry-run edge test cases, boundary states, and mathematically verify Time & Space complexity metrics."
   }
 ];
 
 export default function DsaJourney() {
   return (
-    <section id="dsa-github" className="py-28 relative z-10 px-6 max-w-7xl mx-auto space-y-16">
+    <section id="dsa-github" className="py-24 relative z-10 px-6 max-w-7xl mx-auto space-y-16">
       
       {/* SECTION HEADER */}
       <div className="text-center space-y-4">
@@ -94,19 +94,19 @@ export default function DsaJourney() {
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neon-blue/30 bg-neon-blue/10 text-neon-cyan text-xs font-mono font-semibold uppercase tracking-wider mb-2"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-yellow-400/30 bg-yellow-400/10 text-yellow-300 text-xs font-mono font-bold uppercase tracking-wider mb-2"
         >
-          <Target className="w-4 h-4" />
-          <span>Core Engineering Fundamentals</span>
+          <Target className="w-4 h-4 text-yellow-400" />
+          <span>Pitch Reading &amp; Tactical Gameplan</span>
         </motion.div>
 
         <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">
-          DSA & Problem Solving{' '}
-          <span className="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-cyan bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(0,240,255,0.3)]">
+          DSA &amp; Problem Solving{' '}
+          <span className="bg-gradient-to-r from-yellow-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(251,191,36,0.3)]">
             Architecture
           </span>
         </h2>
-        <div className="h-1 w-24 bg-gradient-to-r from-neon-blue via-neon-purple to-neon-cyan mx-auto rounded-full" />
+        <div className="h-1 w-24 bg-gradient-to-r from-yellow-400 via-emerald-400 to-cyan-400 mx-auto rounded-full" />
         <p className="text-slate-400 text-sm md:text-base max-w-2xl mx-auto">
           Deep computational problem-solving through disciplined algorithmic paradigms, optimal time-space trade-offs, and clean architectural design.
         </p>
@@ -118,11 +118,11 @@ export default function DsaJourney() {
         <div className="lg:col-span-7 space-y-6">
           <div className="flex items-center justify-between">
             <h3 className="font-extrabold text-lg md:text-xl text-white flex items-center gap-2.5">
-              <Code2 className="w-5 h-5 text-neon-cyan" />
-              Core Algorithmic Domains
+              <Flame className="w-5 h-5 text-yellow-400" />
+              Core Algorithmic Gameplans
             </h3>
-            <span className="text-xs font-mono font-semibold text-slate-400">
-              Java & Python Foundations
+            <span className="text-xs font-mono font-semibold text-emerald-400">
+              Java &amp; Python Foundations
             </span>
           </div>
 
@@ -152,7 +152,7 @@ export default function DsaJourney() {
                         </span>
                       </div>
 
-                      <h4 className="font-extrabold text-sm text-white group-hover:text-neon-cyan transition-colors duration-200">
+                      <h4 className="font-extrabold text-sm text-white group-hover:text-yellow-300 transition-colors duration-200">
                         {domain.topic}
                       </h4>
 
@@ -163,7 +163,7 @@ export default function DsaJourney() {
 
                     <div className="pt-3 border-t border-white/5 flex items-center justify-between">
                       <span className="text-[10px] font-mono uppercase font-bold text-slate-500">Target Efficiency</span>
-                      <span className="text-[11px] font-mono font-bold text-neon-cyan bg-neon-cyan/10 px-2 py-0.5 rounded border border-neon-cyan/20">
+                      <span className="text-[11px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                         {domain.complexity}
                       </span>
                     </div>
@@ -181,7 +181,7 @@ export default function DsaJourney() {
               </div>
               <div>
                 <h4 className="font-bold text-sm text-white">GeeksforGeeks Profile</h4>
-                <p className="text-xs font-mono text-slate-400">Handle: @vasanthqd3q • Regular Practice & DSA Solutions</p>
+                <p className="text-xs font-mono text-slate-400">Handle: @vasanthqd3q • Regular Practice &amp; 200+ Solved</p>
               </div>
             </div>
 
@@ -200,20 +200,20 @@ export default function DsaJourney() {
 
         </div>
 
-        {/* RIGHT COLUMN: Engineering Methodology & Architecture Blueprint */}
+        {/* RIGHT COLUMN: Tactical Methodology & Gameplan Blueprint */}
         <div className="lg:col-span-5 space-y-6">
           <Interactive3DCard
             maxTilt={8}
-            glowColor="rgba(189, 0, 255, 0.2)"
+            glowColor="rgba(251, 191, 36, 0.2)"
             className="glass-card p-6 md:p-8 rounded-2xl border border-white/10 space-y-6"
           >
             <div className="space-y-2 border-b border-white/10 pb-4">
-              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-neon-purple uppercase tracking-wider">
-                <Zap className="w-4 h-4" />
-                <span>Problem Solving Philosophy</span>
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-yellow-400 uppercase tracking-wider">
+                <Zap className="w-4 h-4 text-yellow-400" />
+                <span>Match Tactics &amp; Execution</span>
               </div>
               <h3 className="font-extrabold text-lg md:text-xl text-white">
-                Engineering Execution Flow
+                Algorithmic Execution Flow
               </h3>
               <p className="text-xs text-slate-400 leading-relaxed">
                 A structured, repeatable methodology applied to decompose complex algorithmic challenges into optimal, scalable software code.
@@ -222,9 +222,9 @@ export default function DsaJourney() {
 
             {/* Steps Timeline */}
             <div className="space-y-4">
-              {solvingMethodology.map((item) => (
+              {matchTactics.map((item) => (
                 <div key={item.step} className="flex gap-4 items-start group">
-                  <div className="w-8 h-8 rounded-xl bg-white/5 border border-white/10 text-neon-cyan flex items-center justify-center font-mono font-black text-xs shrink-0 group-hover:border-neon-cyan/40 transition-colors duration-200">
+                  <div className="w-8 h-8 rounded-xl bg-white/5 border border-white/10 text-yellow-400 flex items-center justify-center font-mono font-black text-xs shrink-0 group-hover:border-yellow-400/40 transition-colors duration-200">
                     {item.step}
                   </div>
                   <div className="space-y-1">
@@ -270,3 +270,4 @@ export default function DsaJourney() {
     </section>
   );
 }
+
