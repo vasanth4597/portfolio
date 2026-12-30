@@ -81,18 +81,18 @@ export default function CustomCursor() {
   if (!enabled || prefersReduced) return null;
 
   const isExpanded = Boolean(label);
-  const ringBorder = tone === 'light' ? 'rgba(23, 35, 31, 0.55)' : 'rgba(214, 198, 165, 0.65)';
+  const ringBorder = tone === 'light' ? 'rgba(15, 31, 43, 0.55)' : 'rgba(94, 163, 163, 0.72)';
   const ringBg = isExpanded
     ? tone === 'light'
-      ? 'rgba(23, 35, 31, 0.92)'
-      : 'rgba(214, 198, 165, 0.94)'
+      ? 'rgba(15, 31, 43, 0.94)'
+      : 'rgba(94, 163, 163, 0.94)'
     : active
       ? tone === 'light'
-        ? 'rgba(23, 35, 31, 0.08)'
-        : 'rgba(214, 198, 165, 0.1)'
+        ? 'rgba(15, 31, 43, 0.08)'
+        : 'rgba(94, 163, 163, 0.14)'
       : 'transparent';
-  const dotColor = tone === 'light' ? '#17231F' : '#D6C6A5';
-  const labelColor = tone === 'light' ? '#F0EEE7' : '#17231F';
+  const dotColor = tone === 'light' ? '#0F1F2B' : '#5EA3A3';
+  const labelColor = tone === 'light' ? '#F4FBFA' : '#0F1F2B';
 
   return (
     <div

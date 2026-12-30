@@ -5,7 +5,7 @@ import { ARCHITECTURAL_EASE } from '../../utils/motion';
 interface EditorialLabelProps {
   index?: string;
   children: ReactNode;
-  tone?: 'dark' | 'light';
+  tone?: 'dark' | 'teal' | 'light';
   className?: string;
 }
 
@@ -15,9 +15,24 @@ export function EditorialLabel({
   tone = 'dark',
   className = '',
 }: EditorialLabelProps) {
-  const textColor = tone === 'dark' ? 'text-stone-grey' : 'text-mutedText';
-  const indexColor = tone === 'dark' ? 'text-champagne' : 'text-forest-muted';
-  const lineBg = tone === 'dark' ? 'bg-champagne/40' : 'bg-forest-muted/35';
+  const textColor =
+    tone === 'dark'
+      ? 'text-stone-grey'
+      : tone === 'teal'
+        ? 'text-stone-warm/90'
+        : 'text-mutedText';
+  const indexColor =
+    tone === 'dark'
+      ? 'text-champagne'
+      : tone === 'teal'
+        ? 'text-ivory'
+        : 'text-forest-muted';
+  const lineBg =
+    tone === 'dark'
+      ? 'bg-champagne/40'
+      : tone === 'teal'
+        ? 'bg-stone-warm/50'
+        : 'bg-forest-muted/35';
 
   return (
     <div

@@ -7,31 +7,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Core colour palette tokens
+        // Sea Glass official colour palette tokens
         forest: {
-          DEFAULT: '#17231F',
-          deep: '#121C18',
-          muted: '#34483C',
-          soft: '#22312B',
+          DEFAULT: '#0F1F2B',
+          deep: '#0A151E',
+          muted: '#1F4D5A',
+          soft: '#162C38',
         },
         stone: {
-          warm: '#D9D2C3',
-          grey: '#A49B89',
-          border: '#D1C9BA',
-          mid: '#C5BCAA',
+          warm: '#D9F1EF',
+          grey: '#89ABB0',
+          border: '#B9DBD9',
+          mid: '#C5E5E3',
         },
         ivory: {
-          DEFAULT: '#F0EEE7',
-          bright: '#F7F5EF',
+          DEFAULT: '#F4FBFA',
+          bright: '#FAFEFD',
         },
         champagne: {
-          DEFAULT: '#D6C6A5',
-          muted: '#B8A682',
+          DEFAULT: '#5EA3A3',
+          muted: '#4A8B8C',
         },
-        charcoal: '#242622',
-        mutedText: '#595B52',
-        mutedLabel: '#77796F',
-        darkBorder: '#39443D',
+        charcoal: '#0F1F2B',
+        mutedText: '#3A5761',
+        mutedLabel: '#4B6872',
+        darkBorder: '#25404E',
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],

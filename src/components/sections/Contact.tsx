@@ -44,24 +44,24 @@ export default function Contact() {
     <section
       id="contact"
       data-surface="dark"
-      className="relative overflow-hidden bg-forest px-6 pb-20 pt-24 text-ivory md:px-10 md:pb-24 md:pt-32 lg:px-14 lg:pt-40"
+      className="relative overflow-hidden bg-forest-muted px-6 pb-20 pt-24 text-ivory md:px-10 md:pb-24 md:pt-32 lg:px-14 lg:pt-40"
     >
-      {/* Subtle architectural tonal plane */}
+      {/* Deep Abyss Navy architectural tonal plane */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 20% 80%, rgba(52, 72, 60, 0.35) 0%, rgba(23, 35, 31, 0) 52%)',
+            'radial-gradient(circle at 82% 24%, rgba(15, 31, 43, 0.58) 0%, rgba(31, 77, 90, 0) 58%), radial-gradient(circle at 18% 82%, rgba(94, 163, 163, 0.24) 0%, rgba(31, 77, 90, 0) 50%)',
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px]">
-        <div className="mb-14 flex items-center justify-between border-b border-darkBorder pb-6">
-          <EditorialLabel index="06" tone="dark">
+        <div className="mb-14 flex items-center justify-between border-b border-ivory/20 pb-6">
+          <EditorialLabel index="06" tone="teal">
             Contact &amp; Collaboration
           </EditorialLabel>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-stone-grey sm:inline">
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-stone-warm/80 sm:inline">
             Available for Internships &amp; Collaborations
           </span>
         </div>
@@ -74,7 +74,7 @@ export default function Contact() {
             </span>
           </MaskedReveal>
           <MaskedReveal delay={0.08} className="pb-5 -mb-3">
-            <span className="block font-display-serif text-[clamp(3.1rem,8.4vw,7.4rem)] font-light italic leading-[0.94] tracking-[-0.015em] text-champagne">
+            <span className="block font-display-serif text-[clamp(3.1rem,8.4vw,7.4rem)] font-light italic leading-[0.94] tracking-[-0.015em] text-stone-warm">
               something meaningful.
             </span>
           </MaskedReveal>
@@ -83,7 +83,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.8, delay: 0.16, ease: ARCHITECTURAL_EASE }}
-            className="max-w-xl pt-2 text-[15px] font-light leading-[1.82] text-ivory/78 md:text-[17px]"
+            className="max-w-xl pt-2 text-[15px] font-light leading-[1.82] text-stone-warm/90 md:text-[17px]"
           >
             Open to exploring innovative ideas, building intelligent products and collaborating on
             meaningful digital experiences.
@@ -91,18 +91,18 @@ export default function Contact() {
         </div>
 
         {/* Direct Channels & Honest Mailto Composer */}
-        <div className="grid grid-cols-1 gap-14 border-t border-darkBorder pt-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-14 border-t border-ivory/20 pt-14 lg:grid-cols-12 lg:gap-16">
           {/* Left: Direct Contacts */}
           <div className="space-y-8 lg:col-span-5">
             <div className="space-y-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-stone-grey">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-stone-warm/80">
                 Direct Email
               </span>
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={`mailto:${PROFILE.email}`}
                   data-cursor="MAIL"
-                  className="font-display-serif text-[clamp(1.6rem,2.6vw,2.3rem)] font-light text-ivory transition-colors hover:text-champagne break-all"
+                  className="font-display-serif text-[clamp(1.6rem,2.6vw,2.3rem)] font-light text-ivory transition-colors hover:text-stone-warm break-all"
                 >
                   {PROFILE.email}
                 </a>
@@ -111,30 +111,30 @@ export default function Contact() {
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
                   data-cursor="COPY"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-darkBorder text-stone-grey transition-colors hover:border-champagne hover:text-champagne"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ivory/25 text-stone-warm transition-colors hover:border-ivory hover:bg-forest"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-champagne" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 text-stone-warm" /> : <Copy className="h-3.5 w-3.5" />}
                 </button>
               </div>
               {copied && (
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone-warm">
                   Copied to clipboard
                 </p>
               )}
             </div>
 
-            <div className="divide-y divide-darkBorder border-y border-darkBorder">
+            <div className="divide-y divide-ivory/20 border-y border-ivory/20">
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between py-5 text-ivory transition-colors hover:text-champagne"
+                className="group flex items-center justify-between py-5 text-ivory transition-colors hover:text-stone-warm"
               >
                 <span className="inline-flex items-center gap-3 text-[15px] font-light">
-                  <FaLinkedin className="h-4 w-4 text-champagne" />
+                  <FaLinkedin className="h-4 w-4 text-stone-warm" />
                   <span>LinkedIn</span>
                 </span>
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-grey group-hover:text-champagne">
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-warm/80 group-hover:text-ivory">
                   <span>/in/{PROFILE.linkedinHandle}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
@@ -144,31 +144,31 @@ export default function Contact() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between py-5 text-ivory transition-colors hover:text-champagne"
+                className="group flex items-center justify-between py-5 text-ivory transition-colors hover:text-stone-warm"
               >
                 <span className="inline-flex items-center gap-3 text-[15px] font-light">
-                  <FaGithub className="h-4 w-4 text-champagne" />
+                  <FaGithub className="h-4 w-4 text-stone-warm" />
                   <span>GitHub</span>
                 </span>
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-grey group-hover:text-champagne">
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-warm/80 group-hover:text-ivory">
                   <span>{PROFILE.githubHandle}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </a>
 
               <div className="flex items-center justify-between py-5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone-grey">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone-warm/80">
                   Based In
                 </span>
-                <span className="text-[14px] font-light text-ivory/85">{PROFILE.location}</span>
+                <span className="text-[14px] font-light text-ivory">{PROFILE.location}</span>
               </div>
             </div>
           </div>
 
-          {/* Right: Editorial Inquiry Composer (honestly opens user's email client with pre-filled note) */}
+          {/* Right: Editorial Inquiry Composer on Abyss Navy contrasting panel */}
           <form
             onSubmit={handleComposeMailto}
-            className="space-y-8 lg:col-span-7 lg:pl-8"
+            className="space-y-8 border border-champagne/30 bg-forest p-6 sm:p-9 lg:col-span-7"
             noValidate
           >
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">

@@ -36,7 +36,7 @@ export function AtsDiagnosticPlate() {
                 cy="100"
                 r="88"
                 fill="none"
-                stroke="#39443D"
+                stroke="#25404E"
                 strokeWidth="1"
                 strokeDasharray="3 6"
               />
@@ -45,7 +45,7 @@ export function AtsDiagnosticPlate() {
                 cy="100"
                 r="74"
                 fill="none"
-                stroke="#D6C6A5"
+                stroke="#5EA3A3"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeDasharray="465"
@@ -60,7 +60,7 @@ export function AtsDiagnosticPlate() {
                 cy="100"
                 r="52"
                 fill="none"
-                stroke="#34483C"
+                stroke="#1F4D5A"
                 strokeWidth="1"
               />
             </svg>
@@ -272,7 +272,7 @@ export function BusRoutePanorama() {
               <path
                 d="M 60 0 L 0 0 0 60"
                 fill="none"
-                stroke="#39443D"
+                stroke="#25404E"
                 strokeWidth="0.6"
                 strokeOpacity="0.6"
               />
@@ -284,13 +284,13 @@ export function BusRoutePanorama() {
           <path
             d="M 0 260 C 240 245, 360 120, 620 140 C 860 158, 980 65, 1200 95"
             fill="none"
-            stroke="#34483C"
+            stroke="#1F4D5A"
             strokeWidth="2"
           />
           <path
             d="M 110 0 C 170 110, 320 205, 580 230 C 820 252, 980 220, 1200 255"
             fill="none"
-            stroke="#39443D"
+            stroke="#25404E"
             strokeWidth="1.5"
             strokeDasharray="6 8"
           />
@@ -300,7 +300,7 @@ export function BusRoutePanorama() {
             id="route-corridor"
             d="M 70 255 C 240 255, 310 105, 535 125 C 740 143, 825 225, 1125 110"
             fill="none"
-            stroke="#D6C6A5"
+            stroke="#5EA3A3"
             strokeWidth="2.2"
             initial={{ pathLength: 0 }}
             whileInView={{ pathLength: 1 }}
@@ -317,12 +317,12 @@ export function BusRoutePanorama() {
             { x: 1125, y: 110, label: 'Campus Hub' },
           ].map((stop) => (
             <g key={stop.label} transform={`translate(${stop.x}, ${stop.y})`}>
-              <circle r="11" fill="#17231F" stroke="#D6C6A5" strokeOpacity="0.45" strokeWidth="1" />
-              <circle r="3.5" fill="#D6C6A5" />
+              <circle r="11" fill="#0F1F2B" stroke="#5EA3A3" strokeOpacity="0.45" strokeWidth="1" />
+              <circle r="3.5" fill="#5EA3A3" />
               <text
                 y={stop.y > 200 ? 28 : -20}
                 textAnchor="middle"
-                className="fill-[#F0EEE7] font-mono text-[10px] uppercase tracking-[0.14em]"
+                className="fill-[#F4FBFA] font-mono text-[10px] uppercase tracking-[0.14em]"
                 fillOpacity="0.82"
               >
                 {stop.label}
@@ -331,14 +331,14 @@ export function BusRoutePanorama() {
           ))}
 
           {/* Quiet animated beacon marker traveling along route */}
-          <circle r="6" fill="#F0EEE7">
+          <circle r="6" fill="#F4FBFA">
             <animateMotion
               dur="11s"
               repeatCount="indefinite"
               path="M 70 255 C 240 255, 310 105, 535 125 C 740 143, 825 225, 1125 110"
             />
           </circle>
-          <circle r="14" fill="none" stroke="#D6C6A5" strokeWidth="1" strokeOpacity="0.65">
+          <circle r="14" fill="none" stroke="#5EA3A3" strokeWidth="1" strokeOpacity="0.65">
             <animateMotion
               dur="11s"
               repeatCount="indefinite"

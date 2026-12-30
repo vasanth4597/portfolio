@@ -2,6 +2,7 @@ import { ArrowUp } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { NAV_ITEMS, PROFILE } from '../../data/portfolioData';
 import MagneticButton from '../ui/MagneticButton';
+import vrLogo from '../../assets/vr-logo.png';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -15,16 +16,23 @@ export default function Footer() {
       <div className="mx-auto max-w-[1440px]">
         <div className="grid grid-cols-1 items-start gap-10 pb-12 md:grid-cols-12">
           {/* Identity */}
-          <div className="space-y-2 md:col-span-5">
-            <div className="font-display-serif text-[34px] font-semibold leading-none text-white md:text-[38px]">
-              {PROFILE.name}
+          <div className="flex items-start gap-4 md:col-span-5">
+            <img
+              src={vrLogo}
+              alt="VR monogram logo"
+              className="mt-0.5 h-12 w-12 shrink-0 object-contain"
+            />
+            <div className="space-y-2">
+              <div className="font-display-serif text-[34px] font-semibold leading-none text-white md:text-[38px]">
+                {PROFILE.name}
+              </div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-champagne">
+                {PROFILE.role}
+              </p>
+              <p className="pt-1 text-[13px] font-light text-stone-grey">
+                {PROFILE.specialization} · {PROFILE.location}
+              </p>
             </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-champagne">
-              {PROFILE.role}
-            </p>
-            <p className="pt-1 text-[13px] font-light text-stone-grey">
-              {PROFILE.specialization} · {PROFILE.location}
-            </p>
           </div>
 
           {/* Navigation */}

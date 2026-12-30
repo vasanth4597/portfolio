@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
 import { ARCHITECTURAL_EASE } from '../../utils/motion';
+import vrLogo from '../../assets/vr-logo.png';
 
 interface HeroEndStateProps {
   onReplay: () => void;
@@ -34,7 +35,7 @@ export default function HeroEndState({ onReplay }: HeroEndStateProps) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 44%, rgba(52, 72, 60, 0.55) 0%, rgba(23, 35, 31, 0.15) 54%, rgba(23, 35, 31, 0) 76%)',
+            'radial-gradient(circle at 50% 44%, rgba(31, 77, 90, 0.58) 0%, rgba(15, 31, 43, 0.16) 54%, rgba(15, 31, 43, 0) 76%)',
         }}
       />
 
@@ -63,7 +64,7 @@ export default function HeroEndState({ onReplay }: HeroEndStateProps) {
               cy="180"
               r="168"
               fill="none"
-              stroke="#39443D"
+              stroke="#25404E"
               strokeWidth="1"
             />
             <circle
@@ -71,14 +72,14 @@ export default function HeroEndState({ onReplay }: HeroEndStateProps) {
               cy="180"
               r="158"
               fill="none"
-              stroke="#D6C6A5"
+              stroke="#5EA3A3"
               strokeWidth="0.9"
               strokeOpacity="0.45"
               strokeDasharray="2 12"
             />
-            <circle cx="180" cy="12" r="3.2" fill="#D6C6A5" />
-            <circle cx="348" cy="180" r="2.2" fill="#F0EEE7" fillOpacity="0.7" />
-            <circle cx="180" cy="348" r="2.2" fill="#D6C6A5" fillOpacity="0.55" />
+            <circle cx="180" cy="12" r="3.2" fill="#5EA3A3" />
+            <circle cx="348" cy="180" r="2.2" fill="#F4FBFA" fillOpacity="0.72" />
+            <circle cx="180" cy="348" r="2.2" fill="#5EA3A3" fillOpacity="0.6" />
           </motion.svg>
 
           {/* Inner counter-rotating meridian ellipses */}
@@ -96,7 +97,7 @@ export default function HeroEndState({ onReplay }: HeroEndStateProps) {
               ry="72"
               transform="rotate(-28 180 180)"
               fill="none"
-              stroke="#D6C6A5"
+              stroke="#5EA3A3"
               strokeOpacity="0.32"
               strokeWidth="0.9"
             />
@@ -107,29 +108,28 @@ export default function HeroEndState({ onReplay }: HeroEndStateProps) {
               ry="92"
               transform="rotate(34 180 180)"
               fill="none"
-              stroke="#A49B89"
+              stroke="#89ABB0"
               strokeOpacity="0.22"
               strokeWidth="0.8"
             />
           </motion.svg>
 
-          {/* Central Glass-Stone Monogram Medallion */}
+          {/* Central VR Crest Medallion */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.75, delay: 0.12, ease: ARCHITECTURAL_EASE }}
-            className="relative flex h-[126px] w-[126px] flex-col items-center justify-center rounded-full border border-champagne/40 bg-forest-muted/55 shadow-2xl backdrop-blur-md sm:h-[156px] sm:w-[156px]"
+            className="relative flex h-[138px] w-[138px] items-center justify-center rounded-full border border-champagne/45 bg-ivory/95 p-4 shadow-2xl sm:h-[172px] sm:w-[172px] sm:p-5"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-2 rounded-full border border-ivory/10"
+              className="pointer-events-none absolute inset-1.5 rounded-full border border-forest/15"
             />
-            <span className="font-display-serif text-[46px] font-light italic leading-none tracking-[-0.04em] text-champagne sm:text-[58px]">
-              VS
-            </span>
-            <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.26em] text-ivory/75 sm:text-[9px]">
-              AI · Full-Stack
-            </span>
+            <img
+              src={vrLogo}
+              alt="VR brand crest logo"
+              className="relative z-10 h-full w-full object-contain"
+            />
           </motion.div>
         </div>
 

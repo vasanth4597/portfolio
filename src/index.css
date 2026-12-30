@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --color-forest: #17231f;
-  --color-forest-muted: #34483c;
-  --color-warm-stone: #d9d2c3;
-  --color-ivory: #f0eee7;
-  --color-champagne: #d6c6a5;
-  --color-stone-grey: #a49b89;
-  --color-charcoal: #242622;
-  --color-muted-text: #77796f;
-  --color-subtle-border: #d1c9ba;
-  --color-dark-border: #39443d;
+  --color-forest: #0f1f2b;
+  --color-forest-muted: #1f4d5a;
+  --color-warm-stone: #d9f1ef;
+  --color-ivory: #f4fbfa;
+  --color-champagne: #5ea3a3;
+  --color-stone-grey: #89abb0;
+  --color-charcoal: #0f1f2b;
+  --color-muted-text: #4b6872;
+  --color-subtle-border: #b9dbd9;
+  --color-dark-border: #25404e;
 }
 
 @layer base {
@@ -38,7 +38,7 @@
   input:focus-visible,
   textarea:focus-visible,
   [tabindex]:focus-visible {
-    outline: 1.5px solid #d6c6a5;
+    outline: 1.5px solid #5ea3a3;
     outline-offset: 3px;
   }
 }
@@ -50,16 +50,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #17231f;
+  background: #0f1f2b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #39443d;
+  background: #25404e;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d6c6a5;
+  background: #5ea3a3;
 }
 
 /* Hide scrollbars cleanly where custom rail UI exists */
@@ -105,16 +105,59 @@
 
 /* Subtle horizontal architectural line */
 .hairline-dark {
-  border-color: #39443d;
+  border-color: #25404e;
 }
 
 .hairline-light {
-  border-color: #d1c9ba;
+  border-color: #b9dbd9;
 }
 
 /* Smooth portrait tonal grade inside editorial frame */
 .editorial-portrait {
   filter: contrast(1.03) saturate(0.9) brightness(0.98);
+}
+
+/* Tilted hero censor-tape marquee ("Tap Me") */
+@keyframes tape-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tape-track {
+  display: flex;
+  width: max-content;
+  animation: tape-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.tape-button:hover .tape-track,
+.tape-button:focus-visible .tape-track {
+  animation-play-state: paused;
+}
+
+.tape-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 251, 250, 0.8);
+}
+
+/* Single-band editorial ribbon bridging Expertise -> Projects */
+.ribbon-front-track {
+  width: max-content;
+  animation: tape-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.ribbon-front-group:hover .ribbon-front-track {
+  animation-play-state: paused;
+}
+
+.ribbon-outline-gold {
+  color: transparent;
+  -webkit-text-stroke: 1.1px rgba(17, 20, 25, 0.8);
 }
 
 /* Reduced motion safety */
@@ -135,7 +178,7 @@
 @media print {
   body {
     background: #ffffff !important;
-    color: #242622 !important;
+    color: #0f1f2b !important;
   }
   .no-print {
     display: none !important;
@@ -152,6 +195,6 @@
     padding: 0 !important;
     margin: 0 !important;
     background: #ffffff !important;
-    color: #242622 !important;
+    color: #0f1f2b !important;
   }
 }

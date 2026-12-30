@@ -435,10 +435,10 @@ export const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export const PAINT_SWATCHES = [
-  { name: 'Deep Forest', hex: '#17231F', wallBg: '#23332D', trim: '#D6C6A5', mood: 'Quiet architectural sanctuary' },
-  { name: 'Muted Forest', hex: '#34483C', wallBg: '#3D5346', trim: '#F0EEE7', mood: 'Botanical studio equilibrium' },
-  { name: 'Warm Stone', hex: '#D9D2C3', wallBg: '#C8C0AF', trim: '#17231F', mood: 'Natural limestone daylight' },
-  { name: 'Soft Ivory', hex: '#F0EEE7', wallBg: '#E6E2D8', trim: '#34483C', mood: 'Gallery wall luminosity' },
-  { name: 'Champagne', hex: '#D6C6A5', wallBg: '#BBA986', trim: '#242622', mood: 'Late afternoon brass glow' },
-  { name: 'Stone Grey', hex: '#A49B89', wallBg: '#8F8674', trim: '#F0EEE7', mood: 'Monolithic gallery stillness' },
+  { name: 'Abyss Navy', hex: '#0F1F2B', wallBg: '#162C38', trim: '#5EA3A3', mood: 'Deep architectural horizon' },
+  { name: 'Deep Sea Teal', hex: '#1F4D5A', wallBg: '#275E6E', trim: '#F4FBFA', mood: 'Coastal studio equilibrium' },
+  { name: 'Sea Glass', hex: '#5EA3A3', wallBg: '#4A8B8C', trim: '#0F1F2B', mood: 'Frosted mineral daylight' },
+  { name: 'Sea Mist', hex: '#D9F1EF', wallBg: '#C5E5E3', trim: '#1F4D5A', mood: 'Calm gallery brightness' },
+  { name: 'Ice Pearl', hex: '#F4FBFA', wallBg: '#E6F5F3', trim: '#0F1F2B', mood: 'Airy architectural luminosity' },
+  { name: 'Slate Mist', hex: '#89ABB0', wallBg: '#6F9398', trim: '#F4FBFA', mood: 'Still coastal horizon' },
 ];

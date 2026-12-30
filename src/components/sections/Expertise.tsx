@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EXPERTISE_DOMAINS, type ExpertiseDomain } from '../../data/portfolioData';
 import { ARCHITECTURAL_EASE } from '../../utils/motion';
-import { EditorialLabel, MaskedReveal } from '../ui/RevealLine';
+import { MaskedReveal } from '../ui/RevealLine';
 
 // Build unique undirected edges between domains from data graph
 const ECOSYSTEM_EDGES: Array<{ from: ExpertiseDomain; to: ExpertiseDomain; key: string }> = (() => {
@@ -32,24 +32,26 @@ export default function Expertise() {
   return (
     <section
       id="expertise"
-      data-surface="light"
-      className="relative overflow-hidden border-t border-stone-border bg-stone-warm px-6 py-24 text-charcoal md:px-10 md:py-32 lg:px-14 lg:py-40"
+      data-surface="dark"
+      className="relative overflow-hidden border-t border-[#C8A97E]/25 bg-[#1D2B26] px-6 py-24 text-[#F3F0E8] md:px-10 md:py-32 lg:px-14 lg:py-40"
     >
+      {/* Botanical Moss & Brushed Brass chapter */}
       <div className="mx-auto max-w-[1440px]">
-        {/* Section Header */}
-        <div className="mb-14 flex flex-col justify-between gap-8 border-b border-charcoal/15 pb-8 lg:mb-20 lg:flex-row lg:items-end">
+        <div className="mb-14 flex flex-col justify-between gap-8 border-b border-[#F3F0E8]/15 pb-8 lg:mb-20 lg:flex-row lg:items-end">
           <div className="space-y-5">
-            <EditorialLabel index="02" tone="light">
-              Technical Ecosystem
-            </EditorialLabel>
+            <div className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#C8C2B4]">
+              <span className="font-medium text-[#C8A97E]">02</span>
+              <span className="h-px w-8 bg-[#C8A97E]/50" aria-hidden="true" />
+              <span>Technical Ecosystem</span>
+            </div>
             <MaskedReveal as="h2" className="pb-3 -mb-2">
-              <span className="font-display-serif text-[clamp(2.5rem,5.2vw,4.7rem)] font-light leading-[1.02] tracking-[-0.02em] text-charcoal">
+              <span className="font-display-serif text-[clamp(2.5rem,5.2vw,4.7rem)] font-light leading-[1.02] tracking-[-0.02em] text-[#F3F0E8]">
                 Disciplines built as one{' '}
-                <em className="italic text-forest-muted">connected system.</em>
+                <em className="italic text-[#C8A97E]">connected system.</em>
               </span>
             </MaskedReveal>
           </div>
-          <p className="max-w-sm text-[14px] font-light leading-[1.75] text-mutedText">
+          <p className="max-w-sm text-[14px] font-light leading-[1.75] text-[#D8CEC0]/85">
             Select any domain in the architectural constellation to explore the technologies and
             how each layer reinforces the next—no arbitrary scores or progress bars.
           </p>
@@ -59,9 +61,9 @@ export default function Expertise() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left / Center: Interactive Architectural Constellation Map (SVG) */}
           <div className="lg:col-span-7">
-            <div className="relative w-full overflow-hidden border border-charcoal/15 bg-ivory/55 p-3 sm:p-5">
+            <div className="relative w-full overflow-hidden border border-[#C8A97E]/30 bg-[#141E1A]/90 p-3 sm:p-5">
               {/* Corner coordinates */}
-              <div className="mb-2 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.22em] text-mutedLabel">
+              <div className="mb-2 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.22em] text-[#C8C2B4]/75">
                 <span>Ecosystem Topology · 06 Nodes</span>
                 <span className="hidden sm:inline">Hover or Select Node</span>
               </div>
@@ -78,7 +80,8 @@ export default function Expertise() {
                   cy="285"
                   r="235"
                   fill="none"
-                  stroke="#D1C9BA"
+                  stroke="#C8A97E"
+                  strokeOpacity="0.28"
                   strokeWidth="1"
                   strokeDasharray="4 8"
                 />
@@ -87,9 +90,9 @@ export default function Expertise() {
                   cy="285"
                   r="138"
                   fill="none"
-                  stroke="#D1C9BA"
+                  stroke="#C8A97E"
                   strokeWidth="0.8"
-                  strokeOpacity="0.7"
+                  strokeOpacity="0.24"
                 />
 
                 {/* Crosshair axis */}
@@ -98,18 +101,18 @@ export default function Expertise() {
                   y1="28"
                   x2="485"
                   y2="540"
-                  stroke="#D1C9BA"
+                  stroke="#F3F0E8"
                   strokeWidth="0.7"
-                  strokeOpacity="0.45"
+                  strokeOpacity="0.14"
                 />
                 <line
                   x1="70"
                   y1="285"
                   x2="925"
                   y2="285"
-                  stroke="#D1C9BA"
+                  stroke="#F3F0E8"
                   strokeWidth="0.7"
-                  strokeOpacity="0.45"
+                  strokeOpacity="0.14"
                 />
 
                 {/* Center anchor wordmark */}
@@ -117,7 +120,8 @@ export default function Expertise() {
                   x="485"
                   y="289"
                   textAnchor="middle"
-                  className="fill-[#77796F] font-mono text-[10px] uppercase tracking-[0.28em]"
+                  className="fill-[#D8CEC0] font-mono text-[10px] uppercase tracking-[0.28em]"
+                  fillOpacity="0.62"
                 >
                   AI-Native Stack
                 </text>
@@ -133,13 +137,13 @@ export default function Expertise() {
                       y1={from.node.y}
                       x2={to.node.x}
                       y2={to.node.y}
-                      stroke={highlighted ? '#17231F' : '#A49B89'}
-                      strokeWidth={highlighted ? 1.8 : 0.9}
-                      strokeOpacity={highlighted ? 0.85 : 0.35}
+                      stroke={highlighted ? '#C8A97E' : '#7D8E84'}
+                      strokeWidth={highlighted ? 2.0 : 0.9}
+                      strokeOpacity={highlighted ? 0.95 : 0.35}
                       initial={false}
                       animate={{
-                        strokeOpacity: highlighted ? 0.85 : 0.3,
-                        strokeWidth: highlighted ? 1.8 : 0.9,
+                        strokeOpacity: highlighted ? 0.95 : 0.28,
+                        strokeWidth: highlighted ? 2.0 : 0.9,
                       }}
                       transition={{ duration: 0.4, ease: ARCHITECTURAL_EASE }}
                     />
@@ -172,13 +176,13 @@ export default function Expertise() {
                       {/* Outer active halo */}
                       <motion.circle
                         r={isActive ? 60 : 48}
-                        fill={isActive ? '#17231F' : 'rgba(240,238,231,0.94)'}
-                        stroke={isActive ? '#17231F' : related ? '#34483C' : '#A49B89'}
+                        fill={isActive ? '#C8A97E' : 'rgba(20,30,26,0.92)'}
+                        stroke={isActive ? '#F3F0E8' : related ? '#C8A97E' : '#7D8E84'}
                         strokeWidth={isActive ? 1.8 : 1}
                         initial={false}
                         animate={{
                           scale: isActive ? 1.05 : related ? 1 : 0.95,
-                          opacity: related ? 1 : 0.62,
+                          opacity: related ? 1 : 0.65,
                         }}
                         transition={{ duration: 0.4, ease: ARCHITECTURAL_EASE }}
                       />
@@ -188,8 +192,8 @@ export default function Expertise() {
                         <circle
                           r={69}
                           fill="none"
-                          stroke="#34483C"
-                          strokeOpacity="0.45"
+                          stroke="#D8CEC0"
+                          strokeOpacity="0.6"
                           strokeWidth="1"
                           strokeDasharray="3 5"
                         />
@@ -200,7 +204,7 @@ export default function Expertise() {
                         y={isActive ? -11 : -8}
                         textAnchor="middle"
                         className={`font-mono text-[10px] tracking-[0.18em] transition-colors ${
-                          isActive ? 'fill-[#D6C6A5]' : 'fill-[#77796F]'
+                          isActive ? 'fill-[#141E1A]' : 'fill-[#C8A97E]'
                         }`}
                       >
                         {domain.index}
@@ -211,7 +215,7 @@ export default function Expertise() {
                         y={isActive ? 9 : 8}
                         textAnchor="middle"
                         className={`font-serif transition-colors ${
-                          isActive ? 'fill-[#F0EEE7] text-[15px] font-medium' : 'fill-[#242622] text-[13px] font-medium'
+                          isActive ? 'fill-[#141E1A] text-[15px] font-semibold' : 'fill-[#F3F0E8] text-[13px] font-medium'
                         }`}
                       >
                         {domain.shortLabel}
@@ -222,7 +226,7 @@ export default function Expertise() {
                         y={isActive ? 88 : 69}
                         textAnchor="middle"
                         className={`font-sans text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors ${
-                          isActive ? 'fill-[#17231F]' : 'fill-[#595B52]'
+                          isActive ? 'fill-[#F3F0E8]' : 'fill-[#D8CEC0]'
                         }`}
                       >
                         {domain.title}
@@ -233,7 +237,7 @@ export default function Expertise() {
               </svg>
             </div>
 
-            {/* Tactile Horizontal Category Index for quick keyboard / mobile selection */}
+            {/* Tactile Horizontal Category Index */}
             <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Expertise domains">
               {EXPERTISE_DOMAINS.map((domain) => {
                 const isActive = domain.id === activeDomain.id;
@@ -246,11 +250,11 @@ export default function Expertise() {
                     onClick={() => setActiveId(domain.id)}
                     className={`border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-all duration-300 ${
                       isActive
-                        ? 'border-forest bg-forest text-ivory'
-                        : 'border-charcoal/20 bg-transparent text-charcoal hover:border-forest'
+                        ? 'border-[#C8A97E] bg-[#C8A97E] font-semibold text-[#141E1A]'
+                        : 'border-[#F3F0E8]/22 bg-[#141E1A]/40 text-[#F3F0E8] hover:border-[#C8A97E] hover:text-[#C8A97E]'
                     }`}
                   >
-                    <span className={isActive ? 'text-champagne mr-1.5' : 'text-mutedLabel mr-1.5'}>
+                    <span className={isActive ? 'mr-1.5 text-[#141E1A]/75' : 'mr-1.5 text-[#C8A97E]'}>
                       {domain.index}
                     </span>
                     {domain.title}
@@ -269,56 +273,56 @@ export default function Expertise() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.42, ease: ARCHITECTURAL_EASE }}
-                className="space-y-7 border-l border-charcoal/20 pl-6 md:pl-8"
+                className="space-y-7 border-l border-[#C8A97E]/45 pl-6 md:pl-8"
               >
                 <div className="flex items-baseline justify-between">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-forest-muted">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C8A97E]">
                     Domain {activeDomain.index} / 06
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-mutedLabel">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D8CEC0]/70">
                     {activeDomain.shortLabel}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="font-display-serif text-[clamp(2.2rem,3.6vw,3.3rem)] font-normal leading-tight text-charcoal">
+                  <h3 className="font-display-serif text-[clamp(2.2rem,3.6vw,3.3rem)] font-normal leading-tight text-[#F3F0E8]">
                     {activeDomain.title}
                   </h3>
-                  <p className="mt-4 text-[15px] font-light leading-[1.8] text-mutedText">
+                  <p className="mt-4 text-[15px] font-light leading-[1.8] text-[#D8CEC0]/90">
                     {activeDomain.summary}
                   </p>
                 </div>
 
-                {/* Technology Clusters — clean typographic list, NO percentages */}
-                <div className="space-y-3 border-t border-charcoal/15 pt-5">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-mutedLabel">
+                {/* Technology Clusters */}
+                <div className="space-y-3 border-t border-[#F3F0E8]/18 pt-5">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#D8CEC0]/70">
                     Core Technologies
                   </span>
-                  <ul className="divide-y divide-charcoal/12">
+                  <ul className="divide-y divide-[#F3F0E8]/14">
                     {activeDomain.technologies.map((tech, idx) => (
                       <li
                         key={tech}
-                        className="flex items-center justify-between py-3 text-[16px] font-normal text-charcoal"
+                        className="flex items-center justify-between py-3 text-[16px] font-normal text-[#F3F0E8]"
                       >
                         <span className="font-display-serif text-[22px] font-normal">{tech}</span>
-                        <span className="font-mono text-[10px] text-mutedLabel">0{idx + 1}</span>
+                        <span className="font-mono text-[10px] text-[#C8A97E]">0{idx + 1}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {/* Application note */}
-                <div className="border-t border-charcoal/15 pt-5">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-mutedLabel">
+                <div className="border-t border-[#F3F0E8]/18 pt-5">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#D8CEC0]/70">
                     In Practice
                   </span>
-                  <p className="mt-2 text-[14px] font-light leading-[1.72] text-charcoal/85">
+                  <p className="mt-2 text-[14px] font-light leading-[1.72] text-[#D8CEC0]/90">
                     {activeDomain.application}
                   </p>
                 </div>
 
                 {/* Connected domains */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-mutedLabel">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D8CEC0]/70">
                   <span>Links with:</span>
                   {activeDomain.connectedTo.map((connId) => {
                     const target = EXPERTISE_DOMAINS.find((d) => d.id === connId);
@@ -328,7 +332,7 @@ export default function Expertise() {
                         key={connId}
                         type="button"
                         onClick={() => setActiveId(connId)}
-                        className="border-b border-forest-muted/40 pb-0.5 text-forest-muted transition-colors hover:border-charcoal hover:text-charcoal"
+                        className="border-b border-[#C8A97E]/60 pb-0.5 text-[#C8A97E] transition-colors hover:border-[#F3F0E8] hover:text-[#F3F0E8]"
                       >
                         {target.title}
                       </button>

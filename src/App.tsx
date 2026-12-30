@@ -11,6 +11,7 @@ import Experience from './components/sections/Experience';
 import Credentials from './components/sections/Credentials';
 import Contact from './components/sections/Contact';
 import CustomCursor from './components/ui/CustomCursor';
+import EditorialRibbon from './components/ui/EditorialRibbon';
 
 function App() {
   useEffect(() => {
@@ -80,6 +81,7 @@ function App() {
           <Hero />
           <About />
           <Expertise />
+          <EditorialRibbon />
           <Projects />
           <Experience />
           <Credentials />
