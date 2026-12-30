@@ -1,102 +1,95 @@
-import { useState } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import Achievements from './components/Achievements';
-import DsaJourney from './components/DsaJourney';
-import GithubDashboard from './components/GithubDashboard';
-import Certifications from './components/Certifications';
-import ResumeSection from './components/ResumeSection';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import BackToTop from './components/BackToTop';
-import Custom3DCursor from './components/Custom3DCursor';
-import Background3DSpace from './components/3d/Background3DSpace';
-import Hero3DCanvas from './components/3d/Hero3DCanvas';
-import InteractiveTerminal from './components/InteractiveTerminal';
-import LoadingScreen from './components/LoadingScreen';
-import { Terminal } from 'lucide-react';
+import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
+import Lenis from 'lenis';
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
+import Hero from './components/sections/Hero';
+import About from './components/sections/About';
+import Expertise from './components/sections/Expertise';
+import Projects from './components/sections/Projects';
+import Experience from './components/sections/Experience';
+import Credentials from './components/sections/Credentials';
+import Contact from './components/sections/Contact';
+import CustomCursor from './components/ui/CustomCursor';
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const lenis = new Lenis({
+      duration: 1.12,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    // Ensure anchor clicks smoothly scroll with Lenis while preserving hash
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor) return;
+      const hash = anchor.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const dest = document.querySelector<HTMLElement>(hash);
+      if (!dest) return;
+      e.preventDefault();
+      lenis.scrollTo(dest, { offset: 0 });
+    };
+    document.addEventListener('click', handleAnchorClick);
+
+    return () => {
+      document.removeEventListener('click', handleAnchorClick);
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#030014] text-slate-100 selection:bg-neon-blue/30 selection:text-neon-cyan overflow-x-hidden">
-      
-      {/* Initial System Boot Sequence */}
-      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-forest text-ivory overflow-x-clip">
+        {/* Skip link for keyboard accessibility */}
+        <a
+          href="#about"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-champagne focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-forest"
+        >
+          Skip to main content
+        </a>
 
-      {/* Interactive 3D Three.js Starfield & Nebula Background */}
-      <Background3DSpace />
+        {/* Tactile fine architectural paper/stone grain overlay */}
+        <div
+          aria-hidden="true"
+          className="editorial-grain pointer-events-none fixed inset-0 z-[90] no-print"
+        />
 
-      {/* 3D Model — fixed, positioned behind right-side photo area */}
-      <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'flex-end',
-          paddingRight: '4%',
-          pointerEvents: 'none',
-          zIndex: 1,
-        }}
-      >
-        <div style={{ pointerEvents: 'auto', opacity: 0.65 }}>
-          <Hero3DCanvas />
-        </div>
+        {/* Desktop Context-Aware Custom Cursor */}
+        <CustomCursor />
+
+        {/* Adaptive Editorial Navigation */}
+        <Navbar />
+
+        {/* Continuous Alternating Architectural Exhibition */}
+        <main>
+          <Hero />
+          <About />
+          <Expertise />
+          <Projects />
+          <Experience />
+          <Credentials />
+          <Contact />
+        </main>
+
+        {/* Seamless Minimal Footer */}
+        <Footer />
       </div>
-
-      {/* Custom Cyber 3D Cursor */}
-      <Custom3DCursor />
-
-      {/* Navigation Shell */}
-      <Navbar />
-
-      {/* Main Sections Wrapper */}
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-
-        {/* Interactive Dugout Strategy Console Section */}
-        <section id="terminal" className="py-20 px-6 max-w-5xl mx-auto relative z-10">
-          <div className="text-center space-y-3 mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 text-xs font-mono font-bold">
-              <Terminal className="w-3.5 h-3.5 text-yellow-400" />
-              <span>DUGOUT STRATEGY &amp; TELEMETRY CONSOLE</span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Interactive Match{' '}
-              <span className="bg-gradient-to-r from-yellow-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(251,191,36,0.3)]">
-                Command Station
-              </span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">
-              Execute live match commands, inspect scorecards, or run <code className="text-yellow-400 font-bold bg-white/5 px-1.5 py-0.5 rounded">sudo hire</code> for a special surprise.
-            </p>
-          </div>
-
-          <InteractiveTerminal />
-        </section>
-
-        <Experience />
-        <Achievements />
-        <DsaJourney />
-        <GithubDashboard />
-        <Certifications />
-        <ResumeSection />
-        <Contact />
-      </main>
-
-      {/* Footer & Utilities */}
-      <Footer />
-      <BackToTop />
-    </div>
+    </MotionConfig>
   );
 }
 

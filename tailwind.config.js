@@ -4,62 +4,47 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        dark: {
-          bg: '#030014',
-          card: 'rgba(255, 255, 255, 0.03)',
-          border: 'rgba(255, 255, 255, 0.08)',
+        // Core colour palette tokens
+        forest: {
+          DEFAULT: '#17231F',
+          deep: '#121C18',
+          muted: '#34483C',
+          soft: '#22312B',
         },
-        light: {
-          bg: '#f8fafc',
-          card: 'rgba(0, 0, 0, 0.02)',
-          border: 'rgba(0, 0, 0, 0.08)',
+        stone: {
+          warm: '#D9D2C3',
+          grey: '#A49B89',
+          border: '#D1C9BA',
+          mid: '#C5BCAA',
         },
-        neon: {
-          blue: '#00f0ff',
-          purple: '#bd00ff',
-          cyan: '#00ffd1',
-          pink: '#ff007a',
-          emerald: '#10b981',
-          amber: '#f59e0b',
+        ivory: {
+          DEFAULT: '#F0EEE7',
+          bright: '#F7F5EF',
         },
-        cricket: {
-          cherry: '#ef4444',
-          leather: '#b91c1c',
-          turf: '#10b981',
-          pitch: '#047857',
-          gold: '#fbbf24',
-          crease: '#e2e8f0',
-        }
+        champagne: {
+          DEFAULT: '#D6C6A5',
+          muted: '#B8A682',
+        },
+        charcoal: '#242622',
+        mutedText: '#595B52',
+        mutedLabel: '#77796F',
+        darkBorder: '#39443D',
       },
       fontFamily: {
-        sans: ['Outfit', 'Inter', 'sans-serif'],
-        mono: ['Fira Code', 'monospace'],
-        display: ['Orbitron', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
-      animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'spin-slow': 'spin 20s linear infinite',
-        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+      letterSpacing: {
+        editorial: '0.18em',
+        label: '0.22em',
       },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        glowPulse: {
-          '0%, 100%': { opacity: '0.4', filter: 'drop-shadow(0 0 15px rgba(0, 240, 255, 0.4))' },
-          '50%': { opacity: '0.8', filter: 'drop-shadow(0 0 25px rgba(189, 0, 255, 0.6))' },
-        }
+      transitionTimingFunction: {
+        architectural: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'cyber-grid': 'linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px)',
-      }
     },
   },
   plugins: [],
