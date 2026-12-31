@@ -14,8 +14,7 @@ export default function About() {
     offset: ['start end', 'end start'],
   });
 
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1.0, 1.05]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], ['2%', '-1%']);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1.0, 1.035]);
   const pullQuoteX = useTransform(scrollYProgress, [0, 1], ['-2%', '2%']);
 
   return (
@@ -162,71 +161,38 @@ export default function About() {
             </div>
           </div>
 
-          {/* Right Column: Seamless Editorial Studio Portrait Merged Into Warm Alabaster */}
-          <div className="flex flex-col space-y-8 lg:col-span-5 lg:pl-4">
+          {/* Right Column: Pure Transparent Human Portrait Feathered Directly Into Page (zero added background) */}
+          <div className="flex flex-col space-y-6 lg:col-span-5 lg:pl-4">
             <motion.figure
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.9, ease: ARCHITECTURAL_EASE }}
               className="relative"
             >
-              <div className="relative overflow-hidden border-b border-[#D8C9BA] pt-6">
-                {/* Soft Sand Linen atmospheric bloom directly behind the shoulders */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 top-8"
+              <motion.div
+                style={{ scale: portraitScale }}
+                className="relative mx-auto w-full max-w-[440px] origin-bottom"
+                data-cursor="VIEW"
+              >
+                <img
+                  src={portraitImg}
+                  alt="Portrait of Vasantharaj S."
+                  loading="lazy"
+                  className="block h-auto w-full object-contain object-bottom"
                   style={{
-                    background:
-                      'radial-gradient(ellipse 68% 72% at 50% 62%, rgba(232, 220, 208, 0.95) 0%, rgba(232, 220, 208, 0.45) 48%, rgba(246, 241, 234, 0) 78%)',
+                    filter: 'contrast(1.03) brightness(1.01) saturate(0.92) sepia(0.04)',
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, black 0%, black 58%, rgba(0,0,0,0.68) 76%, rgba(0,0,0,0.18) 91%, transparent 99%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 6%, black 16%, black 84%, rgba(0,0,0,0.6) 94%, transparent 100%)',
+                    WebkitMaskComposite: 'source-in',
+                    maskImage:
+                      'linear-gradient(to bottom, black 0%, black 58%, rgba(0,0,0,0.68) 76%, rgba(0,0,0,0.18) 91%, transparent 99%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 6%, black 16%, black 84%, rgba(0,0,0,0.6) 94%, transparent 100%)',
+                    maskComposite: 'intersect',
                   }}
                 />
+              </motion.div>
 
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-[12%] -translate-x-1/2 select-none font-display-serif text-[clamp(9rem,16vw,14rem)] font-light italic leading-none text-[#8B4F39]/[0.06]"
-                >
-                  V.
-                </span>
-
-                <div className="relative z-10 flex items-center justify-between px-1 pb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#6B5A4E]">
-                  <span>Portrait · Studio</span>
-                  <span>Fig. 01</span>
-                </div>
-
-                <motion.div
-                  style={{ scale: portraitScale, y: portraitY }}
-                  className="relative z-10 mx-auto w-full max-w-[440px] origin-bottom"
-                  data-cursor="VIEW"
-                >
-                  <img
-                    src={portraitImg}
-                    alt="Portrait of Vasantharaj S."
-                    loading="lazy"
-                    className="block h-auto w-full object-contain object-bottom"
-                    style={{
-                      filter: 'contrast(1.03) saturate(0.92) sepia(0.05)',
-                      WebkitMaskImage:
-                        'linear-gradient(to bottom, black 0%, black 76%, transparent 99%), linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%)',
-                      WebkitMaskComposite: 'source-in',
-                      maskImage:
-                        'linear-gradient(to bottom, black 0%, black 76%, transparent 99%), linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%)',
-                      maskComposite: 'intersect',
-                    }}
-                  />
-                </motion.div>
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(246,241,234,0) 0%, rgba(246,241,234,0.74) 68%, #F6F1EA 100%)',
-                  }}
-                />
-              </div>
-
-              <figcaption className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#6B5A4E]">
+              <figcaption className="flex items-center justify-between border-t border-[#D8C9BA] px-1 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#6B5A4E]">
                 <span className="font-medium text-[#241E1A]">Vasantharaj S.</span>
                 <span>{PROFILE.role}</span>
               </figcaption>
