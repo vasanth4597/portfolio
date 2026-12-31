@@ -329,7 +329,13 @@ export default function Hero() {
                     onClick={handleTapeClick}
                     data-cursor="PLAY"
                     aria-label="Tap to play introduction video with sound"
-                    className="tape-button pointer-events-auto relative w-[112%] shrink-0 -rotate-[2.8deg] overflow-hidden border-y-[1.5px] border-champagne/90 bg-[#0A151E] py-2 shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-colors duration-300 hover:border-champagne hover:bg-[#102230] sm:w-[108%] sm:py-2.5 lg:py-3"
+                    style={{
+                      WebkitMaskImage:
+                        'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 8%, black 22%, black 78%, rgba(0,0,0,0.55) 92%, transparent 100%)',
+                      maskImage:
+                        'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 8%, black 22%, black 78%, rgba(0,0,0,0.55) 92%, transparent 100%)',
+                    }}
+                    className="tape-button pointer-events-auto relative w-[112%] shrink-0 -rotate-[2.8deg] overflow-hidden border-y-[1.5px] border-champagne/90 bg-[#0A151E] py-2 transition-colors duration-300 hover:border-champagne hover:bg-[#102230] sm:w-[108%] sm:py-2.5 lg:py-3"
                   >
                     <div className="tape-track items-center whitespace-nowrap">
                       {[0, 1].map((dup) => (

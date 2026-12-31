@@ -52,7 +52,15 @@ export default function EditorialRibbon() {
         background: 'linear-gradient(180deg, #1D2B26 0%, #1D2B26 50%, #111419 50%, #111419 100%)',
       }}
     >
-      <div className="ribbon-front-group relative w-full overflow-hidden border-y-[1.5px] border-[#111419]/85 bg-[#C8A97E] py-1 shadow-[0_14px_36px_rgba(0,0,0,0.4)] transition-colors duration-300 hover:border-[#111419]">
+      <div
+        style={{
+          WebkitMaskImage:
+            'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 5%, black 16%, black 84%, rgba(0,0,0,0.5) 95%, transparent 100%)',
+          maskImage:
+            'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 5%, black 16%, black 84%, rgba(0,0,0,0.5) 95%, transparent 100%)',
+        }}
+        className="ribbon-front-group relative w-full overflow-hidden border-y-[1.5px] border-[#111419]/85 bg-[#C8A97E] py-1 transition-colors duration-300 hover:border-[#111419]"
+      >
         {/* Crisp inset double-hairline frame */}
         <div className="border-y border-[#111419]/25 py-3 sm:py-3.5">
           <motion.div style={{ x: driftX }} className="flex w-full justify-start">
